@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Decisions{% endblock %} | FormFlow</title>
+<style>
+:root{--ink:#14213d;--mute:#5a6780;--line:#d5dbe5;--soft:#f3f5f9;--teal:#0f766e;--blue:#1d4ed8;--amber:#a94a08}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,sans-serif;color:var(--ink);background:#fff}
+main{max-width:1160px;margin:auto;padding:28px 24px 60px}
+h1{font-size:24px;margin:0 0 18px}h2{font-size:17px;margin:30px 0 8px}
+a{color:var(--blue)}
+.counts{display:flex;flex-wrap:wrap;gap:8px 32px;margin:0 0 20px}.counts b{font-size:22px;margin-right:6px}
+form.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:18px}
+label{font-size:13px;color:var(--mute);display:grid;gap:3px}
+select,button,textarea{font:inherit;color:inherit;padding:7px 10px;border:1px solid #8b96aa;border-radius:6px;background:#fff;max-width:100%}
+button{background:var(--ink);color:#fff;border-color:var(--ink);cursor:pointer}
+button.plain{background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid #93b4ff;outline-offset:1px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.high{color:var(--teal);font-weight:600}.medium{color:var(--blue);font-weight:600}.low{color:var(--amber);font-weight:600}
+pre{background:var(--soft);padding:14px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.mute{color:var(--mute)}td{overflow-wrap:break-word}
+</style>
+</head>
+<body><main>{% block body %}{% endblock %}</main></body>
+</html>

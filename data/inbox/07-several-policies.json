@@ -1,0 +1,16 @@
+{
+  "id": "sample-07",
+  "internetMessageId": "<07-several-policies@forms.example.com>",
+  "subject": "Web form: Fund switch",
+  "from": {
+    "emailAddress": {
+      "address": "noreply@forms.example.com"
+    }
+  },
+  "receivedDateTime": "2026-12-21T09:07:00+00:00",
+  "webLink": "https://mail.example.com/07-several-policies",
+  "body": {
+    "contentType": "html",
+    "content": "<html><head><style>td{padding:4px}</style></head><body><p>A web form was submitted.</p><table><tr><td><b>First name</b></td><td>Liam</td></tr><tr><td><b>Last name</b></td><td>Byrne</td></tr><tr><td><b>Postcode</b></td><td>BT1 5GS</td></tr><tr><td><b>Email</b></td><td>liam.byrne@example.com</td></tr><tr><td><b>Switch from</b></td><td>UK Bond Fund</td></tr><tr><td><b>Switch to</b></td><td>Global Equity Fund</td></tr><tr><td><b>Percentage to switch</b></td><td>100</td></tr></table></body></html>"
+  }
+}

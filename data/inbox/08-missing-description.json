@@ -1,0 +1,16 @@
+{
+  "id": "sample-08",
+  "internetMessageId": "<08-missing-description@forms.example.com>",
+  "subject": "Web form: Claim submission",
+  "from": {
+    "emailAddress": {
+      "address": "noreply@forms.example.com"
+    }
+  },
+  "receivedDateTime": "2026-12-21T09:08:00+00:00",
+  "webLink": "https://mail.example.com/08-missing-description",
+  "body": {
+    "contentType": "html",
+    "content": "<html><body><h2>Web form: Claim submission</h2><table><tr><td>Policy number</td><td>LP100003</td></tr><tr><td>First name</td><td>Mei</td></tr><tr><td>Last name</td><td>Tan</td></tr><tr><td>Postcode</td><td>EH1 1YZ</td></tr><tr><td>Email</td><td>mei.tan@example.com</td></tr><tr><td>Claim type</td><td>Critical illness</td></tr></table></body></html>"
+  }
+}

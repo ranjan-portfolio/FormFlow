@@ -1,0 +1,16 @@
+{
+  "id": "sample-13",
+  "internetMessageId": "<13-free-text-claim@forms.example.com>",
+  "subject": "Website contact",
+  "from": {
+    "emailAddress": {
+      "address": "noreply@forms.example.com"
+    }
+  },
+  "receivedDateTime": "2026-12-21T09:13:00+00:00",
+  "webLink": "https://mail.example.com/13-free-text-claim",
+  "body": {
+    "contentType": "html",
+    "content": "<p>Hello,</p><p>My name is Sofia Rossi and my policy is LP100005. On 9 October 2026 I was told I have multiple sclerosis, and I would like to make a critical illness claim.</p><p>You can reach me at sofia.rossi@example.com. My postcode is B1 1HQ.</p><p>Thank you,<br>Sofia</p>"
+  }
+}

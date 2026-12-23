@@ -1,0 +1,16 @@
+{
+  "id": "sample-21",
+  "internetMessageId": "<21-total-permanent-disability@forms.example.com>",
+  "subject": "Total permanent disability claim notification",
+  "from": {
+    "emailAddress": {
+      "address": "noreply@forms.example.com"
+    }
+  },
+  "receivedDateTime": "2026-12-21T09:21:00+00:00",
+  "webLink": "https://mail.example.com/21-total-permanent-disability",
+  "body": {
+    "contentType": "html",
+    "content": "<html><body><h2>Total permanent disability claim notification</h2><table><tr><td>Policy number: </td><td>TP6000017</td></tr><tr><td>First name: </td><td>Karen</td></tr><tr><td>Last name: </td><td>Doyle</td></tr><tr><td>Date of birth: </td><td>30/01/1972</td></tr><tr><td>Your address - Address line 1</td><td>3 Kelvin Terrace</td></tr><tr><td>Your address - Postcode</td><td>G2 4JR</td></tr><tr><td>Contact number: </td><td>07700 900666</td></tr><tr><td>Email address:</td><td>karen.doyle@example.com</td></tr><tr><td>Confirm email address: </td><td>karen.doyle@example.com</td></tr><tr><td>Contact preference: </td><td>Phone</td></tr><tr><td>Brief description of the condition you are claiming for: </td><td>Spinal cord injury. I can no longer walk or do my job as a nurse.</td></tr><tr><td>Additional support: </td><td>No</td></tr></table></body></html>"
+  }
+}

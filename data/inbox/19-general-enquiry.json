@@ -1,0 +1,16 @@
+{
+  "id": "sample-19",
+  "internetMessageId": "<19-general-enquiry@forms.example.com>",
+  "subject": "Life insurance general enquiries",
+  "from": {
+    "emailAddress": {
+      "address": "noreply@forms.example.com"
+    }
+  },
+  "receivedDateTime": "2026-12-21T09:19:00+00:00",
+  "webLink": "https://mail.example.com/19-general-enquiry",
+  "body": {
+    "contentType": "html",
+    "content": "<html><body><h2>Life insurance general enquiries</h2><table><tr><td>Policy number: </td><td>FR4000092</td></tr><tr><td>First name: </td><td>Owen</td></tr><tr><td>Surname:</td><td>Price</td></tr><tr><td>Date of birth:</td><td>25/07/1975</td></tr><tr><td>Email address: </td><td>owen.price@example.com</td></tr><tr><td>Contact number: </td><td>07700 900555</td></tr><tr><td>First line of your home address: </td><td>9 Station Road</td></tr><tr><td>Postcode of your home address: </td><td>SA1 3SN</td></tr><tr><td>Is your policy a joint policy?:</td><td>No</td></tr><tr><td>What the enquiry relates to: </td><td>Life insurance</td></tr><tr><td>Detail about the enquiry: </td><td>I have lost my policy documents.</td></tr><tr><td>What customer would like us to do to resolve: </td><td>Please post me a new copy.</td></tr><tr><td>If you want to, you can let us know about any additional support you need:</td><td>Large print</td></tr></table></body></html>"
+  }
+}

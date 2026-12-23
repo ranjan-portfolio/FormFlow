@@ -1,0 +1,16 @@
+{
+  "id": "sample-10",
+  "internetMessageId": "<10-unsupported-request@forms.example.com>",
+  "subject": "Web form: Careers",
+  "from": {
+    "emailAddress": {
+      "address": "noreply@forms.example.com"
+    }
+  },
+  "receivedDateTime": "2026-12-21T09:10:00+00:00",
+  "webLink": "https://mail.example.com/10-unsupported-request",
+  "body": {
+    "contentType": "html",
+    "content": "<html><head><style>td{padding:4px}</style></head><body><p>A web form was submitted.</p><table><tr><td><b>Policy number</b></td><td>IP200002</td></tr><tr><td><b>First name</b></td><td>Daniel</td></tr><tr><td><b>Last name</b></td><td>Okafor</td></tr><tr><td><b>Postcode</b></td><td>M1 1AE</td></tr><tr><td><b>Email</b></td><td>daniel.okafor@example.com</td></tr><tr><td><b>Message</b></td><td>I would like to apply for a job in your Manchester office.</td></tr></table></body></html>"
+  }
+}

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Web form{% endblock %}
+{% block body %}
+<style>
+main{max-width:720px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wide{grid-column:1/-1}
+.fields label{font-size:14px;font-weight:600;color:var(--ink);align-content:start}
+input{font:inherit;color:inherit;padding:7px 10px;border:1px solid #8b96aa;border-radius:6px;background:#fff}
+input,select,textarea{width:100%;min-height:40px;font-weight:400}
+.test{background:var(--soft);border-radius:6px;padding:16px;margin-bottom:24px}
+.test p{margin:14px 0 0}
+button{margin-top:24px;padding:10px 28px;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+.message{border-left:4px solid var(--blue);background:var(--soft);padding:12px 14px;margin:20px 0}
+.message.bad{border-color:var(--amber)}
+@media(max-width:560px){.fields{grid-template-columns:1fr}}
+</style>
+<h1>FormFlow web form</h1>
+<p class="mute">For testing with made-up customers. Do not enter real customer details.</p>
+{% if problem %}<p class="message bad"><b>The form cannot be sent yet.</b> {{ problem }} Then run <code>docker compose up -d</code> and reload this page.</p>{% endif %}
+<form id="form" autocomplete="off">
+  <div class="test">
+    <div class="fields">
+      <label>Request type <select id="type">{% for key, form in forms.items() %}<option value="{{ key }}">{{ form.name }}</option>{% endfor %}</select></label>
+      <label>What to test <select id="test"></select></label>
+    </div>
+    <p id="expected"></p>
+  </div>
+  <div id="inputs" class="fields"></div>
+  <button id="submit"{% if problem %} disabled{% endif %}>Submit</button>
+</form>
+<div id="result" role="status"></div>
+<script>
+const FORMS = {{ forms|tojson }};
+const has = (...parts) => label => parts.some(part => label.toLowerCase().includes(part));
+const isPolicy = has("policy number"), isEmail = has("email"), isClaimant = has("claimant");
+// change() returns the value to use instead of the example, or null to keep the example.
+const TESTS = {
+  match: ["Everything matches", () => null, "Workitem created, high confidence."],
+  noPolicy: ["Policy number missing", l => isPolicy(l) ? "" : null, "Workitem created, medium confidence, flagged for a check."],
+  wrongPolicy: ["Policy number not found", l => isPolicy(l) ? "LP999999" : null, "Workitem created, medium confidence, flagged for a check."],
+  otherEmail: ["Email address does not match", l => isEmail(l) ? "someone.else@example.net" : null,
+    "Sent to triage, because the email does not match the policy."],
+  unknown: ["Customer not found", l => isPolicy(l) ? "" : isClaimant(l) ? null : has("first name")(l) ? "Nadia"
+    : has("last name", "surname")(l) ? "Karim" : has("postcode")(l) ? "LS1 4DY" : isEmail(l) ? "nadia.karim@example.com" : null,
+    "Sent to triage, because no policy was found."],
+  missing: ["Required field missing", (l, form) => l === form.required ? "" : null, "Sent to triage, because a required field is missing."],
+};
+const $ = id => document.getElementById(id);
+for (const [key, [name]] of Object.entries(TESTS)) $("test").add(new Option(name, key));
+
+function fill() {
+  const type = $("type").value, test = $("test").value, [, change, expected] = TESTS[test];
+  $("inputs").replaceChildren(...FORMS[type].fields.map(([name, example, kind]) => {
+    const label = document.createElement("label"), input = document.createElement(kind === "long" ? "textarea" : "input");
+    if (kind === "date") input.type = "date";
+    if (kind === "long" || name.length > 32) label.className = "wide";
+    input.name = name;
+    input.maxLength = 2000;
+    input.value = change(name, FORMS[type]) ?? example;
+    label.append(name, input);
+    return label;
+  }));
+  $("expected").textContent = "Expected: " + (type === "death_claim" && !["unknown", "missing"].includes(test)
+    ? "Sent to triage, because the person claiming is not the policyholder." : expected);
+  $("result").replaceChildren();
+}
+
+function show(text, bad) {
+  const p = document.createElement("p");
+  p.className = bad ? "message bad" : "message";
+  p.textContent = text;
+  if (!bad) {
+    const link = document.createElement("a");
+    link.href = `http://${location.hostname}:8100`;
+    link.textContent = "See the result in the console";
+    p.append(" ", link);
+  }
+  $("result").replaceChildren(p);
+}
+
+$("type").onchange = $("test").onchange = fill;
+$("inputs").oninput = () => { $("expected").textContent = "You changed the data, so the result may differ from the test you picked."; };
+$("form").onsubmit = async event => {
+  event.preventDefault();
+  $("submit").disabled = true;
+  $("submit").textContent = "Sending…";
+  try {
+    const values = Object.fromEntries([...$("inputs").querySelectorAll("[name]")].map(i => [i.name, i.value]));
+    const reply = await fetch("/submit", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ form: $("type").value, values }) });
+    const body = await reply.json();
+    if (reply.ok) show(`Sent to ${body.sentTo}. FormFlow should process it in about a minute.`);
+    else show(typeof body.detail === "string" ? body.detail : "The form has a value that is not valid.", true);
+  } catch { show("The form could not reach FormFlow. Is Docker running?", true); }
+  $("submit").disabled = false;
+  $("submit").textContent = "Submit";
+};
+fill();
+</script>
+{% endblock %}

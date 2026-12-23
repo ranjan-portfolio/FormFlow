@@ -1,0 +1,29 @@
+{
+  "checked": "2026-12-23",
+  "usdPerMillionTokens": {
+    "groq:openai/gpt-oss-20b": {
+      "input": 0.17,
+      "output": 0.36
+    },
+    "groq:openai/gpt-oss-120b": {
+      "input": 0.33,
+      "output": 0.71
+    },
+    "gemini:gemini-3.5-flash-lite": {
+      "input": 0.3,
+      "output": 2.5
+    },
+    "openai:gpt-6-luna": {
+      "input": 0.1,
+      "output": 0.5
+    },
+    "openai:gpt-6.1-terra": {
+      "input": 1.0,
+      "output": 5.0
+    },
+    "openai:gpt-6.2-sol": {
+      "input": 2.0,
+      "output": 10.0
+    }
+  }
+}

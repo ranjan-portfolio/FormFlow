@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Decisions</h1>
+<div class="counts">
+  <span><b>{{ counts.total }}</b>emails</span>
+  <span><b>{{ counts.high }}</b>workitem created</span>
+  <span><b>{{ counts.medium }}</b>created, needs a check</span>
+  <span><b>{{ counts.triaged }}</b>sent to triage</span>
+  {% if counts.processing %}<span><b>{{ counts.processing }}</b>in progress</span>{% endif %}
+</div>
+<form class="filters">
+  {% for name, title in [("status", "Outcome"), ("confidence", "Confidence"), ("requestType", "Request type"), ("reasons", "Reason")] %}
+  <label>{{ title }}
+    <select name="{{ name }}"><option value="">All</option>
+      {% for o in options[name] %}<option value="{{ o }}" {{ "selected" if chosen[name] == o }}>{{ o|label }}</option>{% endfor %}
+    </select></label>
+  {% endfor %}
+  <button>Filter</button>
+  {% if chosen.values()|select|list %}<a href="/">Clear</a>{% endif %}
+</form>
+{% if rows %}
+<div class="scroll"><table>
+<thead><tr><th>Received</th><th>Request type</th><th>Outcome</th><th>Confidence</th><th>Reason</th><th>Review</th><th></th></tr></thead>
+<tbody>
+{% for d in rows %}
+<tr>
+  <td>{{ d.receivedAt|when }}</td>
+  <td>{{ d.requestType|label if d.requestType else "Not identified" }}</td>
+  <td>{{ d.status|label }}{% if d.workitemId %}<br><span class="mute">{{ d.workitemId }}</span>{% endif %}</td>
+  <td class="{{ d.confidence }}">{{ d.confidence|label if d.confidence }}</td>
+  <td>{% for r in d.reasons %}{{ r|label }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+  <td>{{ d.review.verdict|label if d.review else "Not reviewed" }}</td>
+  <td><a href="/decisions/{{ d._id }}">Open</a></td>
+</tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}
+<p>No decisions match. Clear the filters, or run <code>uv run formflow run</code> to process the inbox.</p>
+{% endif %}
+{% endblock %}

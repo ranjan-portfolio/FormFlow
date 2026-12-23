@@ -1,0 +1,16 @@
+{
+  "id": "sample-20",
+  "internetMessageId": "<20-general-enquiry-short-name@forms.example.com>",
+  "subject": "Life insurance general enquiries",
+  "from": {
+    "emailAddress": {
+      "address": "noreply@forms.example.com"
+    }
+  },
+  "receivedDateTime": "2026-12-21T09:20:00+00:00",
+  "webLink": "https://mail.example.com/20-general-enquiry-short-name",
+  "body": {
+    "contentType": "html",
+    "content": "<html><body><h2>Life insurance general enquiries</h2><table><tr><td>Policy number: </td><td>LC5000024</td></tr><tr><td>First name: </td><td>Ben</td></tr><tr><td>Surname:</td><td>Clarke</td></tr><tr><td>Date of birth:</td><td>25/07/1975</td></tr><tr><td>Email address: </td><td>ben.clarke@example.com</td></tr><tr><td>Contact number: </td><td>07700 900555</td></tr><tr><td>First line of your home address: </td><td>9 Station Road</td></tr><tr><td>Postcode of your home address: </td><td>BN1 1EE</td></tr><tr><td>Is your policy a joint policy?:</td><td>No</td></tr><tr><td>What the enquiry relates to: </td><td>Life insurance</td></tr><tr><td>Detail about the enquiry: </td><td>I want to know whether my cover changes when I turn 60.</td></tr><tr><td>What customer would like us to do to resolve: </td><td>Please email me an answer.</td></tr></table></body></html>"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sample-02",
+  "internetMessageId": "<02-income-protection@forms.example.com>",
+  "subject": "Web form: Income protection",
+  "from": {
+    "emailAddress": {
+      "address": "noreply@forms.example.com"
+    }
+  },
+  "receivedDateTime": "2026-12-21T09:02:00+00:00",
+  "webLink": "https://mail.example.com/02-income-protection",
+  "body": {
+    "contentType": "html",
+    "content": "<html><head><style>td{padding:4px}</style></head><body><p>A web form was submitted.</p><table><tr><td><b>Policy number</b></td><td>IP200002</td></tr><tr><td><b>First name</b></td><td>Daniel</td></tr><tr><td><b>Last name</b></td><td>Okafor</td></tr><tr><td><b>Postcode</b></td><td>M1 1AE</td></tr><tr><td><b>Email</b></td><td>daniel.okafor@example.com</td></tr><tr><td><b>Medical reason</b></td><td>Back injury</td></tr><tr><td><b>Last day worked</b></td><td>14/11/2026</td></tr><tr><td><b>Occupation</b></td><td>Electrician</td></tr></table></body></html>"
+  }
+}

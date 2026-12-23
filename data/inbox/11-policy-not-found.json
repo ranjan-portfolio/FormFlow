@@ -1,0 +1,16 @@
+{
+  "id": "sample-11",
+  "internetMessageId": "<11-policy-not-found@forms.example.com>",
+  "subject": "Web form: Income protection",
+  "from": {
+    "emailAddress": {
+      "address": "noreply@forms.example.com"
+    }
+  },
+  "receivedDateTime": "2026-12-21T09:11:00+00:00",
+  "webLink": "https://mail.example.com/11-policy-not-found",
+  "body": {
+    "contentType": "html",
+    "content": "<html><head><style>td{padding:4px}</style></head><body><p>A web form was submitted.</p><table><tr><td><b>First name</b></td><td>Nadia</td></tr><tr><td><b>Last name</b></td><td>Karim</td></tr><tr><td><b>Postcode</b></td><td>LS1 4DY</td></tr><tr><td><b>Email</b></td><td>nadia.karim@example.com</td></tr><tr><td><b>Medical reason</b></td><td>Broken wrist</td></tr><tr><td><b>Last day worked</b></td><td>20/11/2026</td></tr><tr><td><b>Occupation</b></td><td>Chef</td></tr></table></body></html>"
+  }
+}

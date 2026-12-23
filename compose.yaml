@@ -1,0 +1,76 @@
+# Local use only: no passwords are set, so every port is bound to this machine.
+services:
+  # Amazon's DynamoDB for local use. On AWS, the real service replaces it.
+  dynamodb:
+    image: amazon/dynamodb-local:latest
+    user: root  # Needed to write to the volume.
+    command: -jar DynamoDBLocal.jar -sharedDb -dbPath /data
+    restart: unless-stopped
+    ports: ["127.0.0.1:8400:8000"]
+    volumes: [dynamodb:/data]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s -o /dev/null http://localhost:8000"]
+      interval: 5s
+      retries: 12
+
+  # Only for DATABASE=mongodb: `docker compose --profile mongodb up -d`
+  mongo:
+    image: mongo:8
+    profiles: [mongodb]
+    restart: unless-stopped
+    ports: ["127.0.0.1:27017:27017"]
+    volumes: [mongo:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand('ping').ok"]
+      interval: 5s
+      retries: 12
+
+  mock-api:
+    build: .
+    restart: unless-stopped
+    command: uvicorn --factory formflow.mock_api:app --host 0.0.0.0 --port 8200
+    environment: &env
+      DATABASE: ${DATABASE:-dynamodb}
+      DYNAMODB_ENDPOINT: http://dynamodb:8000
+      MONGODB_URI: mongodb://mongo:27017
+    ports: ["127.0.0.1:8200:8200"]
+    depends_on: &deps
+      dynamodb: { condition: service_healthy }
+
+  console:
+    build: .
+    restart: unless-stopped
+    command: uvicorn --factory formflow.console:app --host 0.0.0.0 --port 8100
+    environment: *env
+    ports: ["127.0.0.1:8100:8100"]
+    depends_on: *deps
+
+  # A test form that emails the mailbox. It uses the same .env settings as the worker.
+  web-form:
+    build: .
+    restart: unless-stopped
+    command: uvicorn --factory formflow.web_form:app --host 0.0.0.0 --port 8300
+    env_file: [{ path: .env, required: false }]
+    volumes: ["./secrets:/app/secrets:ro"]  # The Outlook certificate, if there is one.
+    ports: ["127.0.0.1:8300:8300"]
+
+  # Processes new emails. After changing .env, run `docker compose up -d` again.
+  worker:
+    build: .
+    # Exit code 2 means .env needs fixing. Wait instead of restarting, so that a wrong password
+    # is tried only once and cannot lock the mailbox.
+    command: sh -c 'formflow run --watch 30; [ $$? -eq 2 ] && exec sleep infinity; exit 1'
+    init: true
+    restart: unless-stopped
+    env_file: [{ path: .env, required: false }]
+    volumes: ["./secrets:/app/secrets:ro"]  # The Outlook certificate, if there is one.
+    environment:
+      <<: *env
+      INTERNAL_API_URL: http://mock-api:8200
+    depends_on:
+      dynamodb: { condition: service_healthy }
+      mock-api: { condition: service_started }
+
+volumes:
+  dynamodb:
+  mongo:

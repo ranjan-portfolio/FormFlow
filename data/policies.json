@@ -1,0 +1,114 @@
+[
+  {
+    "policyNo": "LP100001",
+    "firstName": "Asha",
+    "lastName": "Verma",
+    "postcode": "SW1A 1AA",
+    "email": "asha.verma@example.com",
+    "product": "Life cover"
+  },
+  {
+    "policyNo": "IP200002",
+    "firstName": "Daniel",
+    "lastName": "Okafor",
+    "postcode": "M1 1AE",
+    "email": "daniel.okafor@example.com",
+    "product": "Income protection"
+  },
+  {
+    "policyNo": "LP100003",
+    "firstName": "Mei",
+    "lastName": "Tan",
+    "postcode": "EH1 1YZ",
+    "email": "mei.tan@example.com",
+    "product": "Life cover"
+  },
+  {
+    "policyNo": "PN300004",
+    "firstName": "Tom",
+    "lastName": "Hughes",
+    "postcode": "CF10 1EP",
+    "email": "tom.hughes@example.com",
+    "product": "Pension"
+  },
+  {
+    "policyNo": "LP100005",
+    "firstName": "Sofia",
+    "lastName": "Rossi",
+    "postcode": "B1 1HQ",
+    "email": "sofia.rossi@example.com",
+    "product": "Life cover"
+  },
+  {
+    "policyNo": "PN300006",
+    "firstName": "Liam",
+    "lastName": "Byrne",
+    "postcode": "BT1 5GS",
+    "email": "liam.byrne@example.com",
+    "product": "Pension"
+  },
+  {
+    "policyNo": "LP100007",
+    "firstName": "Liam",
+    "lastName": "Byrne",
+    "postcode": "BT1 5GS",
+    "email": "liam.byrne@example.com",
+    "product": "Life cover"
+  },
+  {
+    "policyNo": "CI4000081",
+    "firstName": "Grace",
+    "lastName": "Adeyemi",
+    "postcode": "LS2 7EY",
+    "email": "grace.adeyemi@example.com",
+    "product": "Critical illness cover"
+  },
+  {
+    "policyNo": "FR4000092",
+    "firstName": "Owen",
+    "lastName": "Price",
+    "postcode": "SA1 3SN",
+    "email": "owen.price@example.com",
+    "product": "Life cover with fracture cover"
+  },
+  {
+    "policyNo": "LC5000013",
+    "firstName": "Harold",
+    "lastName": "Whitby",
+    "postcode": "NR2 1TF",
+    "email": "harold.whitby@example.com",
+    "product": "Over 50s life insurance"
+  },
+  {
+    "policyNo": "LC5000024",
+    "firstName": "Benjamin",
+    "lastName": "Clarke",
+    "postcode": "BN1 1EE",
+    "email": "ben.clarke@example.com",
+    "product": "Life insurance"
+  },
+  {
+    "policyNo": "TP6000017",
+    "firstName": "Karen",
+    "lastName": "Doyle",
+    "postcode": "G2 4JR",
+    "email": "karen.doyle@example.com",
+    "product": "Life cover with total permanent disability"
+  },
+  {
+    "policyNo": "WP6000028",
+    "firstName": "Imran",
+    "lastName": "Shah",
+    "postcode": "BD1 1HX",
+    "email": "imran.shah@example.com",
+    "product": "Life cover with waiver of premium"
+  },
+  {
+    "policyNo": "IP6000039",
+    "firstName": "Nicola",
+    "lastName": "Barnes",
+    "postcode": "PL1 2AA",
+    "email": "nicola.barnes@example.com",
+    "product": "Income protection"
+  }
+]

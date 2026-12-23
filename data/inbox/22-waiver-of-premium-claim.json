@@ -1,0 +1,16 @@
+{
+  "id": "sample-22",
+  "internetMessageId": "<22-waiver-of-premium-claim@forms.example.com>",
+  "subject": "Waiver of premium claim notification",
+  "from": {
+    "emailAddress": {
+      "address": "noreply@forms.example.com"
+    }
+  },
+  "receivedDateTime": "2026-12-21T09:22:00+00:00",
+  "webLink": "https://mail.example.com/22-waiver-of-premium-claim",
+  "body": {
+    "contentType": "html",
+    "content": "<html><body><h2>Waiver of premium claim notification</h2><table><tr><td>Policy number: </td><td>WP6000028</td></tr><tr><td>First name: </td><td>Imran</td></tr><tr><td>Last name: </td><td>Shah</td></tr><tr><td>Date of birth: </td><td>08/10/1985</td></tr><tr><td>Your address - Address line 1</td><td>41 Manor Street</td></tr><tr><td>Your address - Postcode</td><td>BD1 1HX</td></tr><tr><td>Contact number: </td><td>07700 900777</td></tr><tr><td>Email address:</td><td>imran.shah@example.com</td></tr><tr><td>Confirm email address: </td><td>imran.shah@example.com</td></tr><tr><td>Contact preference: </td><td>Phone</td></tr><tr><td>Brief description of what you are claiming for: </td><td>I am off work with severe depression and cannot pay my premiums.</td></tr></table></body></html>"
+  }
+}

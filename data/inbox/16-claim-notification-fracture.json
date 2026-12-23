@@ -1,0 +1,16 @@
+{
+  "id": "sample-16",
+  "internetMessageId": "<16-claim-notification-fracture@forms.example.com>",
+  "subject": "Claim notification",
+  "from": {
+    "emailAddress": {
+      "address": "noreply@forms.example.com"
+    }
+  },
+  "receivedDateTime": "2026-12-21T09:16:00+00:00",
+  "webLink": "https://mail.example.com/16-claim-notification-fracture",
+  "body": {
+    "contentType": "html",
+    "content": "<html><body><h2>Claim notification</h2><table><tr><td>Policy number: </td><td>FR4000092</td></tr><tr><td>First name: </td><td>Owen</td></tr><tr><td>Last name: </td><td>Price</td></tr><tr><td>Date of birth: </td><td>03/09/1990</td></tr><tr><td>Address: - Address line 1</td><td>7 Harbour View</td></tr><tr><td>Address: - Address line 2</td><td>Swansea</td></tr><tr><td>Address: - Postcode</td><td>SA1 3SN</td></tr><tr><td>Contact number: </td><td>07700 900222</td></tr><tr><td>Email address: </td><td>owen.price@example.com</td></tr><tr><td>Confirm email address: </td><td>owen.price@example.com</td></tr><tr><td>What type of claim are you looking to make?: </td><td>Fracture</td></tr><tr><td>Fracture claim Details of claim: </td><td>Broken collarbone</td></tr><tr><td>Fracture claim how were you injured?: </td><td>Mountain biking or BMX</td></tr><tr><td>Fracture claim Please provide details of how you were injured: </td><td>Fell on a downhill trail</td></tr><tr><td>Fracture what was the date of this injury?: </td><td>06/12/2026</td></tr><tr><td>Fracture claim Does your injury stop you from being able to work?: </td><td>Yes</td></tr><tr><td>Fracture claim when do you think you’ll be able to return to work?: </td><td>Late January</td></tr><tr><td>Preferred method of contact: </td><td>Email</td></tr><tr><td>Additional support: </td><td>No</td></tr><tr><td>Customer declaration: </td><td>Yes</td></tr></table></body></html>"
+  }
+}

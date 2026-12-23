@@ -1,0 +1,16 @@
+{
+  "id": "sample-15",
+  "internetMessageId": "<15-claim-notification-child@forms.example.com>",
+  "subject": "Claim notification",
+  "from": {
+    "emailAddress": {
+      "address": "noreply@forms.example.com"
+    }
+  },
+  "receivedDateTime": "2026-12-21T09:15:00+00:00",
+  "webLink": "https://mail.example.com/15-claim-notification-child",
+  "body": {
+    "contentType": "html",
+    "content": "<html><body><h2>Claim notification</h2><table><tr><td>Policy number: </td><td>CI4000081</td></tr><tr><td>First name: </td><td>Grace</td></tr><tr><td>Last name: </td><td>Adeyemi</td></tr><tr><td>Date of birth: </td><td>12/05/1981</td></tr><tr><td>Address: - Address line 1</td><td>18 Elm Row</td></tr><tr><td>Address: - Address line 2</td><td>Leeds</td></tr><tr><td>Address: - Postcode</td><td>LS2 7EY</td></tr><tr><td>Contact number: </td><td>07700 900111</td></tr><tr><td>Email address: </td><td>grace.adeyemi@example.com</td></tr><tr><td>Confirm email address: </td><td>grace.adeyemi@example.com</td></tr><tr><td>What type of claim are you looking to make?: </td><td>Critical Illness/Child Critical Illness</td></tr><tr><td>Who are you claiming for?: </td><td>My child</td></tr><tr><td>CIC claim Details of the claim: </td><td>Type 1 diabetes. My son Joel Adeyemi is 7.</td></tr><tr><td>CIC claim GP name: </td><td>Dr Helen Marsh</td></tr><tr><td>GP address: - Address line 1</td><td>Riverside Surgery, 4 Mill Lane</td></tr><tr><td>GP address: - Postcode</td><td>LS6 2AB</td></tr><tr><td>CIC claim GP email: </td><td>reception@surgery.example.com</td></tr><tr><td>CIC claim consultant name: </td><td>Mr Rajan Pillai</td></tr><tr><td>CIC consultant&#x27;s address: - Address line 1</td><td>City General Hospital</td></tr><tr><td>CIC consultant&#x27;s address: - Postcode</td><td>LS9 7TF</td></tr><tr><td>Preferred method of contact: </td><td>Email</td></tr><tr><td>Additional support: </td><td>No</td></tr><tr><td>Customer declaration: </td><td>Yes</td></tr></table></body></html>"
+  }
+}

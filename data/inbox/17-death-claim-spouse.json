@@ -1,0 +1,16 @@
+{
+  "id": "sample-17",
+  "internetMessageId": "<17-death-claim-spouse@forms.example.com>",
+  "subject": "Death claim notification",
+  "from": {
+    "emailAddress": {
+      "address": "noreply@forms.example.com"
+    }
+  },
+  "receivedDateTime": "2026-12-21T09:17:00+00:00",
+  "webLink": "https://mail.example.com/17-death-claim-spouse",
+  "body": {
+    "contentType": "html",
+    "content": "<html><body><h2>Death claim notification</h2><table><tr><td>Policy number: </td><td>LC5000013</td></tr><tr><td>Deceased&#x27;s first name: </td><td>Harold</td></tr><tr><td>Surname of the deceased: </td><td>Whitby</td></tr><tr><td>Deceased&#x27;s address - Address line 1</td><td>22 Orchard Close</td></tr><tr><td>Deceased&#x27;s address - Address line 2</td><td>Norwich</td></tr><tr><td>Deceased&#x27;s address - Postcode</td><td>NR2 1TF</td></tr><tr><td>Deceased&#x27;s date of birth: </td><td>19/02/1944</td></tr><tr><td>Deceased&#x27;s date of death: </td><td>02/12/2026</td></tr><tr><td>Has a certificate confirming death been issued?:</td><td>Yes - full death certificate - cause(s) of death stated</td></tr><tr><td>Cause(s) of death:</td><td>Pneumonia</td></tr><tr><td>Is there a legal document that confirms who the executor is?: </td><td>Yes - Valid Will</td></tr><tr><td>Please tell us the full name and contact details for all named executors listed on the legal document.:</td><td>Martin Dale, Dale Legal, 07700 900444</td></tr><tr><td>Does the deceased have a husband, wife or civil partner who&#x27;s still alive?:</td><td>Yes</td></tr><tr><td>Does the deceased have any children who are still alive?:</td><td>No</td></tr><tr><td>Claimant&#x27;s first name: </td><td>Edith</td></tr><tr><td>Claimant&#x27;s last name: </td><td>Whitby</td></tr><tr><td>Claimant&#x27;s relationship to the deceased: </td><td>Husband / wife / civil partner</td></tr><tr><td>Claimant&#x27;s address - Address line 1</td><td>22 Orchard Close</td></tr><tr><td>Claimant&#x27;s address - Postcode</td><td>NR2 1TF</td></tr><tr><td>Claimant&#x27;s contact number: </td><td>07700 900333</td></tr><tr><td>Claimant&#x27;s email address: </td><td>edith.whitby@example.net</td></tr><tr><td>Preferred method of contact:</td><td>Phone</td></tr></table></body></html>"
+  }
+}

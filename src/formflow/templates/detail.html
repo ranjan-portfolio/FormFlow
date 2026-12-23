@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Decision{% endblock %}
+{% block body %}
+<p><a href="/">All decisions</a></p>
+<h1>{{ d.requestType|label if d.requestType else "Request type not identified" }}</h1>
+<table>
+<tr><th>Outcome</th><td>{{ d.status|label }}{% if d.workitemId %} ({{ d.workitemId }}){% endif %}</td></tr>
+<tr><th>Confidence</th><td class="{{ d.confidence }}">{{ d.confidence|label if d.confidence }}</td></tr>
+{% if d.reasons %}<tr><th>Reasons</th><td>{% for r in d.reasons %}{{ r|label }}<br>{% endfor %}</td></tr>{% endif %}
+{% if d.problems %}<tr><th>Details</th><td>{% for p in d.problems %}{{ p }}<br>{% endfor %}</td></tr>{% endif %}
+{% if d.forward %}<tr><th>Forwarded</th><td>{% if d.forward.status == "sent" %}To {{ d.forward.to }} on {{ d.forward.at|when }}{% elif d.forward.status == "failed" %}<span class="low">Could not be sent to {{ d.forward.to }}</span> ({{ d.forward.error }}). Forward it by hand.{% else %}Not sent yet ({{ d.forward.error }}). It will be tried again.{% endif %}</td></tr>{% endif %}
+<tr><th>Policy</th><td>{% if d.policyNo %}{{ d.policyNo }}, found by {{ "policy number" if d.matchedBy == "policy_no" else "name and postcode" }}{% else %}None matched{% endif %}</td></tr>
+<tr><th>Received</th><td>{{ d.receivedAt|when }}</td></tr>
+<tr><th>Email</th><td>{{ d.emailLink }}</td></tr>
+{% if d.traceId %}<tr><th>{{ d.traceTool or "LangSmith" }} trace</th><td>{{ d.traceId }}</td></tr>{% endif %}
+</table>
+
+{% if d.extraction %}
+<h2>What the AI extracted</h2>
+{% if d.typeReason %}<p>{{ d.typeReason }}</p>{% endif %}
+<table>
+<thead><tr><th>Field</th><th>Value</th><th>Same as policy?</th></tr></thead>
+{% for f in ["policyNo", "firstName", "lastName", "postcode", "email"] %}
+<tr><td>{{ f }}</td><td>{{ d.extraction[f] or "Not given" }}</td>
+<td>{% if d.checks and f in d.checks %}{% if d.checks[f] %}Yes{% else %}<span class="low">No</span>{% endif %}{% endif %}</td></tr>
+{% endfor %}
+{% for f, v in d.extraction.details.items() if v %}<tr><td>{{ f }}</td><td>{{ v }}</td><td></td></tr>{% endfor %}
+</table>
+{% endif %}
+
+{% if d.steps %}
+<h2>Steps</h2>
+<table><thead><tr><th>Step</th><th>Result</th><th>Time</th></tr></thead>
+{% for s in d.steps %}<tr><td>{{ s.step|label }}</td><td>{{ "Sent to triage" if s.outcome == "triage" else s.outcome|label }}</td><td>{{ s.at.strftime("%H:%M:%S") }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+
+{% if d.llmCalls %}
+<h2>AI calls</h2>
+<div class="scroll"><table><thead><tr><th>Provider</th><th>Model</th><th>Attempt</th><th>Result</th><th>Time</th><th>Tokens in / out</th></tr></thead>
+{% for c in d.llmCalls %}<tr><td>{{ c.provider }}</td><td>{{ c.model }}</td><td>{{ c.attempt }}</td>
+<td>{% if c.ok %}OK{% else %}<span class="low">{{ c.errorType }}{% if c.httpStatus %} ({{ c.httpStatus }}){% endif %}</span>{% endif %}</td>
+<td>{{ c.latencyMs|default(0) }} ms</td><td>{{ c.inputTokens|default(0) }} / {{ c.outputTokens|default(0) }}</td></tr>{% endfor %}
+</table></div>
+<p class="mute">Prompt version {{ d.promptVersion }}</p>
+{% endif %}
+{% if d.llmRaw %}<details><summary>Raw AI reply</summary><pre>{{ d.llmRaw }}</pre></details>{% endif %}
+
+{% if d.status != "processing" %}
+<h2>Review</h2>
+{% if d.review %}<p>Marked {{ d.review.verdict }} on {{ d.review.at|when }}.{% if d.review.note %} {{ d.review.note }}{% endif %}</p>{% endif %}
+<form method="post" action="/decisions/{{ d._id }}/review">
+<label>Note (optional)<textarea name="note" rows="2" maxlength="1000"></textarea></label>
+<p><button name="verdict" value="correct">Mark correct</button> <button class="plain" name="verdict" value="incorrect">Mark incorrect</button></p>
+</form>
+{% endif %}
+{% endblock %}

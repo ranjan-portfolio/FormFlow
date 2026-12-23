@@ -1,0 +1,16 @@
+{
+  "id": "sample-05",
+  "internetMessageId": "<05-cancellation-wrong-policy-number@forms.example.com>",
+  "subject": "Web form: Cancellation",
+  "from": {
+    "emailAddress": {
+      "address": "noreply@forms.example.com"
+    }
+  },
+  "receivedDateTime": "2026-12-21T09:05:00+00:00",
+  "webLink": "https://mail.example.com/05-cancellation-wrong-policy-number",
+  "body": {
+    "contentType": "html",
+    "content": "<html><head><style>td{padding:4px}</style></head><body><p>A web form was submitted.</p><table><tr><td><b>Policy number</b></td><td>LP999999</td></tr><tr><td><b>First name</b></td><td>Sofia</td></tr><tr><td><b>Last name</b></td><td>Rossi</td></tr><tr><td><b>Postcode</b></td><td>B1 1HQ</td></tr><tr><td><b>Email</b></td><td>sofia.rossi@example.com</td></tr><tr><td><b>Cancel from</b></td><td>31/01/2027</td></tr><tr><td><b>Reason for leaving</b></td><td>Moving abroad</td></tr></table></body></html>"
+  }
+}

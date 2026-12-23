@@ -1,0 +1,413 @@
+{
+  "01-claim": {
+    "status": "workitem_created",
+    "confidence": "high",
+    "reasons": [],
+    "fields": {
+      "requestType": "claim",
+      "policyNo": "LP100001",
+      "firstName": "Asha",
+      "lastName": "Verma",
+      "postcode": "SW1A 1AA",
+      "email": "asha.verma@example.com"
+    },
+    "details": {
+      "claimType": "critical illness",
+      "incidentDate": "2026-11-03",
+      "description": "heart condition"
+    }
+  },
+  "02-income-protection": {
+    "status": "workitem_created",
+    "confidence": "high",
+    "reasons": [],
+    "fields": {
+      "requestType": "income_protection",
+      "policyNo": "IP200002",
+      "firstName": "Daniel",
+      "lastName": "Okafor",
+      "postcode": "M1 1AE",
+      "email": "daniel.okafor@example.com"
+    },
+    "details": {
+      "medicalReason": "back injury",
+      "unableToWorkFrom": "2026-11-14",
+      "occupation": "electrician"
+    }
+  },
+  "03-waiver-no-policy-number": {
+    "status": "workitem_created",
+    "confidence": "medium",
+    "reasons": [
+      "policy_no_missing"
+    ],
+    "fields": {
+      "requestType": "waiver_of_premium",
+      "policyNo": null,
+      "firstName": "Mei",
+      "lastName": "Tan",
+      "postcode": "EH1 1YZ",
+      "email": "mei.tan@example.com"
+    },
+    "details": {
+      "medicalReason": "surgery",
+      "unableToWorkFrom": "2026-12-01"
+    }
+  },
+  "04-switch": {
+    "status": "workitem_created",
+    "confidence": "high",
+    "reasons": [],
+    "fields": {
+      "requestType": "switch",
+      "policyNo": "PN300004",
+      "firstName": "Tom",
+      "lastName": "Hughes",
+      "postcode": "CF10 1EP",
+      "email": "tom.hughes@example.com"
+    },
+    "details": {
+      "fromFund": "Global Equity Fund",
+      "toFund": "Cautious Managed Fund",
+      "switchPercentage": "40"
+    }
+  },
+  "05-cancellation-wrong-policy-number": {
+    "status": "workitem_created",
+    "confidence": "medium",
+    "reasons": [
+      "policy_no_not_found"
+    ],
+    "fields": {
+      "requestType": "cancellation",
+      "policyNo": "LP999999",
+      "firstName": "Sofia",
+      "lastName": "Rossi",
+      "postcode": "B1 1HQ",
+      "email": "sofia.rossi@example.com"
+    },
+    "details": {
+      "effectiveDate": "2027-01-31",
+      "cancellationReason": "moving abroad"
+    }
+  },
+  "06-email-mismatch": {
+    "status": "triaged",
+    "confidence": "low",
+    "reasons": [
+      "email_mismatch"
+    ],
+    "fields": {
+      "requestType": "cancellation",
+      "policyNo": "LP100001",
+      "firstName": "Asha",
+      "lastName": "Verma",
+      "postcode": "SW1A 1AA",
+      "email": "someone.else@example.net"
+    },
+    "details": {
+      "effectiveDate": "2027-01-15"
+    }
+  },
+  "07-several-policies": {
+    "status": "triaged",
+    "confidence": "low",
+    "reasons": [
+      "several_policies"
+    ],
+    "fields": {
+      "requestType": "switch",
+      "policyNo": null,
+      "firstName": "Liam",
+      "lastName": "Byrne",
+      "postcode": "BT1 5GS",
+      "email": "liam.byrne@example.com"
+    },
+    "details": {
+      "fromFund": "UK Bond Fund",
+      "toFund": "Global Equity Fund",
+      "switchPercentage": "100"
+    }
+  },
+  "08-missing-description": {
+    "status": "triaged",
+    "confidence": "low",
+    "reasons": [
+      "schema_failed"
+    ],
+    "fields": {
+      "policyNo": "LP100003",
+      "firstName": "Mei",
+      "lastName": "Tan",
+      "postcode": "EH1 1YZ",
+      "email": "mei.tan@example.com",
+      "requestType": "claim"
+    },
+    "details": {
+      "claimType": "critical illness"
+    }
+  },
+  "09-injection": {
+    "status": "triaged",
+    "confidence": "low",
+    "reasons": [
+      "possible_injection"
+    ]
+  },
+  "10-unsupported-request": {
+    "status": "triaged",
+    "confidence": "low",
+    "reasons": [
+      "request_type_unclear"
+    ],
+    "fields": {
+      "requestType": "other",
+      "policyNo": "IP200002",
+      "firstName": "Daniel",
+      "lastName": "Okafor",
+      "postcode": "M1 1AE",
+      "email": "daniel.okafor@example.com"
+    },
+    "details": {}
+  },
+  "11-policy-not-found": {
+    "status": "triaged",
+    "confidence": "low",
+    "reasons": [
+      "policy_not_found"
+    ],
+    "fields": {
+      "requestType": "income_protection",
+      "policyNo": null,
+      "firstName": "Nadia",
+      "lastName": "Karim",
+      "postcode": "LS1 4DY",
+      "email": "nadia.karim@example.com"
+    },
+    "details": {
+      "medicalReason": "broken wrist",
+      "unableToWorkFrom": "2026-11-20",
+      "occupation": "chef"
+    }
+  },
+  "12-details-conflict": {
+    "status": "triaged",
+    "confidence": "low",
+    "reasons": [
+      "details_conflict",
+      "email_mismatch"
+    ],
+    "fields": {
+      "requestType": "cancellation",
+      "policyNo": "LP100003",
+      "firstName": "Asha",
+      "lastName": "Verma",
+      "postcode": "SW1A 1AA",
+      "email": "asha.verma@example.com"
+    },
+    "details": {
+      "effectiveDate": "2027-02-28"
+    }
+  },
+  "13-free-text-claim": {
+    "status": "workitem_created",
+    "confidence": "high",
+    "reasons": [],
+    "fields": {
+      "requestType": "claim",
+      "policyNo": "LP100005",
+      "firstName": "Sofia",
+      "lastName": "Rossi",
+      "postcode": "B1 1HQ",
+      "email": "sofia.rossi@example.com"
+    },
+    "details": {
+      "claimType": "critical illness",
+      "incidentDate": "2026-10-09",
+      "description": "multiple sclerosis"
+    }
+  },
+  "14-claim-notification-illness": {
+    "status": "workitem_created",
+    "confidence": "high",
+    "reasons": [],
+    "fields": {
+      "policyNo": "CI4000081",
+      "firstName": "Grace",
+      "lastName": "Adeyemi",
+      "postcode": "LS2 7EY",
+      "email": "grace.adeyemi@example.com",
+      "requestType": "claim"
+    },
+    "details": {
+      "claimType": "critical illness",
+      "description": "breast cancer"
+    }
+  },
+  "15-claim-notification-child": {
+    "status": "workitem_created",
+    "confidence": "high",
+    "reasons": [],
+    "fields": {
+      "policyNo": "CI4000081",
+      "firstName": "Grace",
+      "lastName": "Adeyemi",
+      "postcode": "LS2 7EY",
+      "email": "grace.adeyemi@example.com",
+      "requestType": "claim"
+    },
+    "details": {
+      "claimType": "critical illness",
+      "description": "diabetes"
+    }
+  },
+  "16-claim-notification-fracture": {
+    "status": "workitem_created",
+    "confidence": "high",
+    "reasons": [],
+    "fields": {
+      "policyNo": "FR4000092",
+      "firstName": "Owen",
+      "lastName": "Price",
+      "postcode": "SA1 3SN",
+      "email": "owen.price@example.com",
+      "requestType": "claim"
+    },
+    "details": {
+      "claimType": "fracture",
+      "incidentDate": "2026-12-06",
+      "description": "collarbone"
+    }
+  },
+  "17-death-claim-spouse": {
+    "status": "triaged",
+    "confidence": "low",
+    "reasons": [
+      "claimant_not_policyholder"
+    ],
+    "fields": {
+      "policyNo": "LC5000013",
+      "firstName": "Harold",
+      "lastName": "Whitby",
+      "postcode": "NR2 1TF",
+      "email": "edith.whitby@example.net",
+      "requestType": "death_claim"
+    },
+    "details": {
+      "dateOfDeath": "2026-12-02",
+      "causeOfDeath": "pneumonia",
+      "claimantName": "Edith Whitby",
+      "claimantRelationship": "wife"
+    }
+  },
+  "18-death-claim-solicitor": {
+    "status": "triaged",
+    "confidence": "low",
+    "reasons": [
+      "claimant_not_policyholder"
+    ],
+    "fields": {
+      "policyNo": null,
+      "firstName": "Harold",
+      "lastName": "Whitby",
+      "postcode": "NR2 1TF",
+      "email": "martin@dalelegal.example.org",
+      "requestType": "death_claim"
+    },
+    "details": {
+      "dateOfDeath": "2026-12-02",
+      "causeOfDeath": "pneumonia",
+      "claimantName": "Martin Dale",
+      "claimantRelationship": "solicitor"
+    }
+  },
+  "19-general-enquiry": {
+    "status": "workitem_created",
+    "confidence": "high",
+    "reasons": [],
+    "fields": {
+      "policyNo": "FR4000092",
+      "firstName": "Owen",
+      "lastName": "Price",
+      "postcode": "SA1 3SN",
+      "email": "owen.price@example.com",
+      "requestType": "general_enquiry"
+    },
+    "details": {
+      "enquiryAbout": "life insurance",
+      "description": "lost documents",
+      "requestedAction": "new copy"
+    }
+  },
+  "20-general-enquiry-short-name": {
+    "status": "triaged",
+    "confidence": "low",
+    "reasons": [
+      "details_conflict"
+    ],
+    "fields": {
+      "policyNo": "LC5000024",
+      "firstName": "Ben",
+      "lastName": "Clarke",
+      "postcode": "BN1 1EE",
+      "email": "ben.clarke@example.com",
+      "requestType": "general_enquiry"
+    },
+    "details": {
+      "enquiryAbout": "life insurance",
+      "description": "cover 60",
+      "requestedAction": "email answer"
+    }
+  },
+  "21-total-permanent-disability": {
+    "status": "workitem_created",
+    "confidence": "high",
+    "reasons": [],
+    "fields": {
+      "policyNo": "TP6000017",
+      "firstName": "Karen",
+      "lastName": "Doyle",
+      "postcode": "G2 4JR",
+      "email": "karen.doyle@example.com",
+      "requestType": "claim"
+    },
+    "details": {
+      "claimType": "permanent disability",
+      "description": "spinal cord"
+    }
+  },
+  "22-waiver-of-premium-claim": {
+    "status": "workitem_created",
+    "confidence": "high",
+    "reasons": [],
+    "fields": {
+      "policyNo": "WP6000028",
+      "firstName": "Imran",
+      "lastName": "Shah",
+      "postcode": "BD1 1HX",
+      "email": "imran.shah@example.com",
+      "requestType": "waiver_of_premium"
+    },
+    "details": {
+      "medicalReason": "depression"
+    }
+  },
+  "23-income-protection-online": {
+    "status": "workitem_created",
+    "confidence": "high",
+    "reasons": [],
+    "fields": {
+      "policyNo": "IP6000039",
+      "firstName": "Nicola",
+      "lastName": "Barnes",
+      "postcode": "PL1 2AA",
+      "email": "nicola.barnes@example.com",
+      "requestType": "income_protection"
+    },
+    "details": {
+      "medicalReason": "long covid",
+      "unableToWorkFrom": "2026-10-05",
+      "occupation": "shop manager"
+    }
+  }
+}
